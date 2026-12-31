@@ -1,10 +1,10 @@
 # Traffic Light FSM
 
-An educational SystemVerilog finite-state machine for a three-stage traffic signal. The module uses an active-low asynchronous reset and advances only when a one-cycle tick enable is asserted.
+I implemented a three-state traffic signal controller in SystemVerilog. It uses an active-low asynchronous reset and advances on a one-cycle tick input.
 
 ## State sequence
 
-Reset starts at RED. Each tick advances RED → GREEN → YELLOW → RED. Drive tick from a clock-enable timer to set the real-time duration of each phase; this module intentionally leaves timing policy outside the FSM.
+Reset starts at RED. Each tick advances RED → GREEN → YELLOW → RED. The tick input can be driven by a clock-enable timer to control the phase duration.
 
 ## Interface
 
@@ -16,7 +16,7 @@ Reset starts at RED. Each tick advances RED → GREEN → YELLOW → RED. Drive 
 ## Files
 
 - traffic_light_fsm.sv: synthesizable controller
-- traffic_light_fsm_tb.sv: directed simulation testbench checking reset and repeated sequence
+- traffic_light_fsm_tb.sv: directed testbench for reset and repeated state transitions
 
 ## Run
 
@@ -28,5 +28,3 @@ vvp traffic_sim
 ~~~
 
 Expected output: PASS: traffic-light FSM sequence.
-
-This is an educational RTL demonstration. It does not include pedestrian inputs, safety interlocks, or a board-specific clock divider.
